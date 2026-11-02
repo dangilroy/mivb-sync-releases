@@ -95,11 +95,13 @@ You don't need to copy `config.example.toml` to `config.toml` by hand: the setup
 
 Double-click `MivbSync.exe`, or run `MivbSync.exe setup`. Accept the UAC prompt: installing the
 scheduled task needs an administrator. Each panel's header shows its state: a green tick when it
-is done, amber for what is still to do, red when a test failed.
+is done, amber for what is still to do, red when a connection failed. Once a section is saved
+and good it locks (greyed out) so it cannot be changed by accident: click **Edit** in its
+header to change it; **Save** locks it again.
 
 1. **Customer**: the customer name, shown in reports.
 2. **ASC Neo**: server (a host name, `host:port` or a URL), username and password. Click
-   **Test**. A passing test also reads the integration names from Neo for the next panel.
+   **Connect**. A successful connect also reads the integration names from Neo for the next panel.
 3. **Controllers**: one row per **primary** MiVB controller.
    - **Name** must match the controller name in the export file name exactly.
    - **Integration** is the ASC Neo integration its extensions belong to. Pick it from the list,
@@ -107,7 +109,7 @@ is done, amber for what is still to do, red when a test failed.
    - **Element id**: leave it blank unless one controller's export contains sets homed on other
      controllers (see [Configuration reference](#configuration-reference)).
 4. **SFTP server**: host, port (22), username, password and the export folder. **Browse...**
-   picks the folder on the server. **Test** logs in, lists the folder and shows how many exports
+   picks the folder on the server. **Connect** logs in, lists the folder and shows how many exports
    each controller has. The server's host key is remembered on the first connection; the tool
    refuses to connect if it ever changes.
 5. **Save**. The whole file is checked before it is written, and the previous version is kept
@@ -181,7 +183,8 @@ Services Configuration** form from MiVB and copy it to the server. Then open the
 From a prompt: `MivbSync.exe sync --file "C:\temp\export.csv" --controller MIVB-LON01`
 (add `--dry-run` to preview).
 
-A manual sync uses the saved config. It never touches the SFTP server and does not change what
+A manual sync uses the saved config, and works with the SFTP server fields left blank (for a
+server without FTP access). It never touches the SFTP server and does not change what
 the nightly run remembers, so the nightly run carries on as before. It sends no notification.
 Its report is marked MANUAL.
 
