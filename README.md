@@ -166,6 +166,25 @@ MivbSync.exe task remove                   # delete the task
 - **After moving** the exe or `config.toml`: run `task install` again. The task stores absolute
   paths.
 
+## Manual sync from a local file
+
+You can also sync one controller from a CSV you exported by hand. Export the **User and
+Services Configuration** form from MiVB and copy it to the server. Then open the setup window's
+**Manual sync** panel:
+
+1. **Browse...** to the file. The controller is selected for you when the file name contains
+   its name (or its integration's name); otherwise, pick it.
+2. Click **Preview**. Nothing is written; the log lists what would change.
+3. Click **Sync now**. It confirms with the counts. It is only available while the file and
+   controller are unchanged since the Preview.
+
+From a prompt: `MivbSync.exe sync --file "C:\temp\export.csv" --controller MIVB-LON01`
+(add `--dry-run` to preview).
+
+A manual sync uses the saved config. It never touches the SFTP server and does not change what
+the nightly run remembers, so the nightly run carries on as before. It sends no notification.
+Its report is marked MANUAL.
+
 ## First runs (pilot)
 
 1. **One to two weeks of dry runs.** Set `dry_run = true` at the top of `config.toml`. Each
@@ -294,6 +313,7 @@ by its Home Element.
 |---------|--------------|
 | `MivbSync.exe` or `MivbSync.exe setup` | Opens the setup window (`--no-gui` for console prompts) |
 | `MivbSync.exe sync` | Runs a sync now (what the nightly task does). Options: `--dry-run`, `--allow-large-change`, `--accept-count-drop CTRL`, `--no-update`, `--no-notify` |
+| `MivbSync.exe sync --file PATH --controller NAME` | Manual sync of one controller from a local export file (add `--dry-run` to preview) |
 | `MivbSync.exe check-config` | Validates `config.toml`; `--sample-filename NAME` tests an export file name |
 | `MivbSync.exe test-connections` | Tests Neo, SFTP and (if enabled) notifications |
 | `MivbSync.exe parse-file --controller NAME PATH` | Shows how a local export file is read |
