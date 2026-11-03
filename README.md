@@ -247,6 +247,9 @@ Your `config.toml` is never changed by an update. If anything goes wrong (no con
 checksum mismatch, failed self-test), the current version stays in place and the sync runs as
 normal. The report then shows a warning, or just a note if GitHub could not be reached.
 
+- **From the setup window:** when a newer version is available, a bar at the top of the
+  window offers **Update now**. It installs the update and reopens the window on the new
+  version (Save your changes first).
 - **Check by hand:** `MivbSync.exe update --check`. Update now: `MivbSync.exe update`, from an
   elevated prompt when the exe is under `C:\Program Files`.
 - **Stay on a version, or roll back:** set `pin = "0.4.0"` under `[update]` in `config.toml`.
