@@ -143,9 +143,10 @@ sync would do with it ("record", "filtered (ignore_5020)", "skipped (voicemail o
 ...). Add `--json PATH` to save it. The output holds names and numbers: treat it as personal
 data.
 
-These commands run as you, with the passwords stored for you. To test the real nightly run (as
-SYSTEM), click **Run now** in the setup window (or run `MivbSync.exe task run`), then read the
-newest report.
+These commands run as you, with the passwords stored for you. **Dry run** in the setup window
+(or `MivbSync.exe sync --dry-run --no-notify`) previews a sync: it reads every MiVB and ASC Neo,
+writes nothing and lists what it would do. To test the real nightly run (as SYSTEM), click
+**Run now** in the setup window (or run `MivbSync.exe task run`), then read the newest report.
 
 ## The nightly task
 
@@ -295,10 +296,11 @@ controller is skipped and reported. If a drop is genuine (a site closed), accept
 `max_creates_per_run` monitor points creates that many and reports the rest as "would". Allow
 them once with `--allow-large-change`.
 
-**Element ids.** Normally every number read from a controller belongs to that controller. If one
-MiVB also lists numbers homed on other controllers (resilient pairs), set `element_id` on every
-controller to its primary node value. `read-mivb` lists the values found. Each number is then
-assigned by its primary node.
+**Element ids (clusters).** A single MiVB needs nothing here. In a cluster every MiVB lists every
+number of the cluster, but holds device records only for its own sets, so set `element_id` on
+every controller to its own primary node: Connect and `read-mivb` suggest the value (the node
+holding that MiVB's device records). Each number is then taken only from its home controller's
+read. Numbers homed on elements you have not configured are not provisioned (one report note).
 
 ## Command reference
 
@@ -335,7 +337,6 @@ Add `--config PATH` before the command to use a config file other than the one b
 | MIVB_ERROR "... record length this tool hasn't been proven against" | A MiVB release changed a form's layout | Nothing is guessed and nothing changes in Neo; report it with the `read-mivb` output |
 | STALE | The MiVB's nightly save is too old | Check the MiVB's nightly database save; nothing is removed meanwhile |
 | COUNT_DROP | Far fewer numbers than last time | Check with `read-mivb`; if genuine, `sync --accept-count-drop <controller>` |
-| FLAG_UNKNOWN_CONTROLLER | `element_id` is set and a number's primary node matches no controller | Copy the values `read-mivb` lists into the controllers' `element_id`, or remove `element_id` |
-| FLAG_MIXED_HOME_ELEMENTS | A MiVB lists numbers homed on several controllers | Set `element_id` on every controller |
+| FLAG_MIXED_HOME_ELEMENTS | A MiVB lists numbers homed on several controllers and no `element_id` is set, or a controller's `element_id` is wrong | Set `element_id` on every controller to the value Connect / `read-mivb` suggests |
 | Hot-desk users or ACD agents missing in Neo | Skipped by the filters | See "Which numbers get a monitor point" |
 | Report warning "update to X failed" | Download blocked, or the self-test failed | See [Updates](#updates); the current version keeps running |
