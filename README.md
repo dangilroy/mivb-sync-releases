@@ -275,7 +275,9 @@ rules apply:
 | "Restricted IP Device Only" numbers | skipped | `ignore_device_only` |
 | Numbers with device type `No Device` (unassigned) | skipped | `ignore_device_types` |
 | Hot-desk users (device type `No Device`) | included | `keep_hot_desk_users` |
+| ACD agent IDs (device type `No Device`) | included | `keep_acd_agents` |
 | ACD agents | included | `include_acd_agents` |
+| Hot desk base sets numbered with a `#` (e.g. `4#1000`) | included | `ignore_extension_regex = '^.*#.*$'` skips them |
 | Multi-Device User Group member devices (e.g. `3*001`) | included | `ignore_extension_regex = '^.*\*.*$'` skips them |
 | Specific numbers | - | `ignore_extensions = ["2000", "2001"]` |
 
